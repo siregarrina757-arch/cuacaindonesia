@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WeatherApp - Cuaca Indonesia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        /* Style tambahan agar dropdown terlihat rapi */
+        .dropdown-wilayah select {
+            padding: 12px 16px; border-radius: 10px; border: 1px solid #c7ddf5; 
+            background: #f0f7ff; color: #1e3a8a; font-size: 14px; outline: none;
+            width: 100%; cursor: pointer; font-family: inherit;
+        }
+        .dropdown-wilayah select:disabled { background: #e2e8f0; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="app">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-cloud-sun"></i> WeatherApp
+                <span class="badge">38 Provinsi</span>
+            </div>
+            <ul class="nav-links">
+                <li><a class="nav-link active" data-page="beranda">Beranda</a></li>
+                <li><a class="nav-link" data-page="tentang">Tentang</a></li>
+                <li><a class="nav-link" data-page="kontak">Kontak</a></li>
+                <li><a class="nav-link" href="admin.html"><i class="fas fa-user-shield"></i> Admin</a></li>
+            </ul>
+        </nav>
+
+        <div class="pages-container">
+            <!-- BERANDA -->
+            <div class="page-content active" id="page-beranda">
+                
+                <!-- FITUR RELASI WILAYAH BARU -->
+                <div class="search-section" style="display: flex; flex-direction: column; gap: 15px; padding: 20px; background: #fff; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 5px; color: #1e3a8a;"><i class="fas fa-map-location-dot"></i> Pilih Wilayah Anda</h3>
+                    <div class="dropdown-wilayah" style="display: flex; gap: 10px; width: 100%;">
+                        <select id="mainProvinsi">
+                            <option value="">-- Pilih Provinsi --</option>
+                        </select>
+                        <select id="mainKabupaten" disabled>
+                            <option value="">-- Pilih Kabupaten/Kota --</option>
+                        </select>
+                        <select id="mainKecamatan" disabled>
+                            <option value="">-- Pilih Kecamatan --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="search-wrapper" style="display: flex; gap: 10px; width: 100%; margin-top: 10px;">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Atau ketik nama kota, misal: Jakarta, Medan" style="flex: 1;" />
+                        <button class="btn-search" id="searchBtn"><i class="fas fa-search"></i> Cari Cuaca</button>
+                        <button class="btn-location" id="locationBtn"><i class="fas fa-location-dot"></i> Lokasi Saya</button>
+                    </div>
+                </div>
+
+                <div class="weather-grid">
+                    <div class="weather-card" id="currentWeather">
+                        <div class="city-name">
+                            <span id="cityName">Jakarta</span>
+                            <i class="fas fa-location-dot" style="font-size:16px;color:#4A90E2;"></i>
+                        </div>
+                        <div class="city-date" id="currentDate">-</div>
+
+                        <div class="weather-main">
+                            <div>
+                                <div class="weather-icon-big" id="weatherIconBig"><i class="fas fa-cloud-sun"></i></div>
+                                <div class="weather-condition" id="weatherCondition">Berawan</div>
+                            </div>
+                            <div>
+                                <div class="weather-temp" id="weatherTemp">28<sup>°C</sup></div>
+                            </div>
+                        </div>
+
+                        <div class="weather-details">
+                            <div class="detail-item">
+                                <i class="fas fa-droplet"></i>
+                                <div class="detail-info">
+                                    <span class="detail-label">Kelembapan</span>
+                                    <span class="detail-value" id="humidity">78%</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-wind"></i>
+                                <div class="detail-info">
+                                    <span class="detail-label">Angin</span>
+                                    <span class="detail-value" id="windSpeed">12 km/j</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-cloud-rain"></i>
+                                <div class="detail-info">
+                                    <span class="detail-label">Curah Hujan</span>
+                                    <span class="detail-value" id="rainfall">0.5 mm</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-code"></i>
+                                <div class="detail-info">
+                                    <span class="detail-label">Kode Cuaca</span>
+                                    <span class="detail-value" id="weatherCode">801</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="forecast-section">
+                        <div class="forecast-title">
+                            <i class="fas fa-calendar-week"></i> Prakiraan 7 Hari
+                        </div>
+                        <div class="forecast-list" id="forecastList"></div>
+                    </div>
+                </div>
+
+                <div class="history-section">
+                    <div class="history-title"><i class="fas fa-clock-rotate-left"></i> Riwayat Pencarian</div>
+                    <div class="history-list" id="historyList"></div>
+                </div>
+            </div>
+
+            <!-- TENTANG & KONTAK (Tidak Diubah) -->
+            <!-- ... (Biarkan kode Tentang dan Kontak Anda yang lama di sini) ... -->
+            
+        </div>
+    </div>
+
+    <!-- PENTING: URUTAN SCRIPT -->
+    <script src="js/provinces.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

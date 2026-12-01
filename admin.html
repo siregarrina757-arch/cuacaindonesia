@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - WeatherApp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <style>
+        /* Tambahan style untuk dropdown form agar seragam */
+        .form-group select {
+            padding: 12px 16px; 
+            border-radius: 12px; 
+            border: 1px solid #c7ddf5; 
+            background: #f0f7ff; 
+            color: #1e3a8a; 
+            font-size: 15px; 
+            outline: none; 
+            font-family: inherit;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- LOGIN SCREEN -->
+        <div class="login-screen" id="loginScreen">
+            <div class="login-box">
+                <div class="login-icon"><i class="fas fa-user-shield"></i></div>
+                <h1>Admin Panel</h1>
+                <p>Masuk untuk mengelola WeatherApp</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="loginUser" placeholder="admin" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPass" placeholder="••••••••" required />
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-sign-in-alt"></i> Masuk
+                    </button>
+                    <p class="login-hint">
+                        <i class="fas fa-info-circle"></i>
+                        Demo: <strong>admin</strong> / <strong>admin123</strong>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <!-- ADMIN PANEL -->
+        <div class="admin-panel" id="adminPanel" style="display:none;">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-cog"></i> Admin Panel
+                    <span class="badge">WeatherApp</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                    <li><a class="nav-link" data-page="provinsi">Kelola Provinsi</a></li>
+                    <li><a class="nav-link" data-page="kabupaten">Kelola Kabupaten</a></li>
+                    <li><a class="nav-link" data-page="kecamatan">Kelola Kecamatan</a></li>
+                    <li><a class="nav-link" data-page="riwayat">Riwayat User</a></li>
+                    <li><a class="nav-link" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+
+            <div class="pages-container">
+                <!-- DASHBOARD -->
+                <div class="page-content active" id="page-dashboard">
+                    <div class="about-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h2>Dashboard</h2>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-city"></i>
+                            <div>
+                                <span class="stat-value" id="statTotal">0</span>
+                                <span class="stat-label">Total Wilayah</span>
+                            </div>
+                        </div>
+                        <!-- ... stat card lainnya ... -->
+                    </div>
+                </div>
+
+                <!-- KELOLA PROVINSI -->
+                <div class="page-content" id="page-provinsi">
+                    <div class="about-header">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h2>Kelola Provinsi</h2>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn-search" onclick="openModal('provinsi')">
+                            <i class="fas fa-plus"></i> Tambah Provinsi
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Provinsi</th>
+                                    <th>Ibukota</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="provinceTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- KELOLA KABUPATEN -->
+                <div class="page-content" id="page-kabupaten">
+                    <div class="about-header">
+                        <i class="fas fa-building"></i>
+                        <h2>Kelola Kabupaten</h2>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn-search" onclick="openModal('kabupaten')">
+                            <i class="fas fa-plus"></i> Tambah Kabupaten
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Provinsi Induk</th>
+                                    <th>Kabupaten/Kota</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="kabupatenTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- KELOLA KECAMATAN (BARU) -->
+                <div class="page-content" id="page-kecamatan">
+                    <div class="about-header">
+                        <i class="fas fa-map-pin"></i>
+                        <h2>Kelola Kecamatan</h2>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn-search" onclick="openModal('kecamatan')">
+                            <i class="fas fa-plus"></i> Tambah Kecamatan
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Kabupaten Induk</th>
+                                    <th>Kecamatan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="kecamatanTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL TAMBAH/EDIT DINAMIS -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Tambah Data</h3>
+                    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+                </div>
+                <form id="dynamicForm">
+                    <!-- Input Nama Wilayah (Selalu Muncul) -->
+                    <div class="form-group">
+                        <label id="labelNama">Nama Wilayah</label>
+                        <input type="text" id="formName" placeholder="Ketik nama..." required />
+                    </div>
+
+                    <!-- Khusus Provinsi -->
+                    <div id="groupProvinsiFields">
+                        <div class="form-group">
+                            <label>Ibukota</label>
+                            <input type="text" id="formCapital" placeholder="Contoh: Bandung" />
+                        </div>
+                        <div class="form-group">
+                            <label>Kode adm4 BMKG</label>
+                            <input type="text" id="formAdm4" placeholder="Contoh: 32.73.01.1001" />
+                        </div>
+                    </div>
+
+                    <!-- Dropdown Pilih Provinsi (Muncul saat tambah Kabupaten / Kecamatan) -->
+                    <div class="form-group" id="groupSelectProvinsi" style="display: none;">
+                        <label>Pilih Provinsi Induk</label>
+                        <select id="selectProvinsiInduk" required>
+                            <option value="">-- Pilih Provinsi --</option>
+                        </select>
+                    </div>
+
+                    <!-- Dropdown Pilih Kabupaten (Muncul saat tambah Kecamatan) -->
+                    <div class="form-group" id="groupSelectKabupaten" style="display: none;">
+                        <label>Pilih Kabupaten Induk</label>
+                        <select id="selectKabupatenInduk" required>
+                            <option value="">-- Pilih Kabupaten --</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i> Simpan Data
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ui.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
